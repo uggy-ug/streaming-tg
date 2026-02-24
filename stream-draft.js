@@ -62,12 +62,12 @@ async function streamWithDraft(chatId, threadId, userMessage) {
   const draftId = Date.now();
   let text = "";
   let lastSent = 0;
-  const THROTTLE = 1000;
+  const THROTTLE = 100;
 
   console.log(`[draft] streaming to chat=${chatId} thread=${threadId}`);
 
   const stream = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-5.2",
     messages: [
       { role: "system", content: "You are a helpful assistant." },
       { role: "user", content: userMessage },
